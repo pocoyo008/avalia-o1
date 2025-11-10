@@ -1,0 +1,19 @@
+import java.util.Scanner;
+
+public class ConversaoTemperatura {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        // Entrada de dados
+        System.out.print("Digite a temperatura em graus Celsius: ");
+        double celsius = input.nextDouble();
+
+        // Processamento (conversão)
+        double fahrenheit = (celsius * 9 / 5) + 32;
+
+        // Saída de dados
+        System.out.printf("A temperatura em Fahrenheit é: %.2f°F%n", fahrenheit);
+
+        input.close();
+    }
+}
