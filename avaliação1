@@ -1,19 +1,45 @@
 import java.util.Scanner;
 
-public class ConversaoTemperatura {
+public class SistemaEscolar {
     public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
+        Scanner entrada = new Scanner(System.in);
+        
+        double[] notas = new double[8]; // 8 notas anuais
+        double media1Bim, media2Bim, media3Bim, media4Bim;
+        double media1Sem, media2Sem, mediaFinal;
 
-        // Entrada de dados
-        System.out.print("Digite a temperatura em graus Celsius: ");
-        double celsius = input.nextDouble();
+        // Entrada das 8 notas
+        System.out.println("=== Sistema Escolar ===");
+        for (int i = 0; i < 8; i++) {
+            System.out.print("Digite a nota " + (i + 1) + ": ");
+            notas[i] = entrada.nextDouble();
+        }
 
-        // Processamento (conversão)
-        double fahrenheit = (celsius * 9 / 5) + 32;
+        // Cálculos das médias bimestrais (2 notas por bimestre)
+        media1Bim = (notas[0] + notas[1]) / 2;
+        media2Bim = (notas[2] + notas[3]) / 2;
+        media3Bim = (notas[4] + notas[5]) / 2;
+        media4Bim = (notas[6] + notas[7]) / 2;
 
-        // Saída de dados
-        System.out.printf("A temperatura em Fahrenheit é: %.2f°F%n", fahrenheit);
+        // Cálculos das médias semestrais
+        media1Sem = (media1Bim + media2Bim) / 2;
+        media2Sem = (media3Bim + media4Bim) / 2;
 
-        input.close();
+        // Média final
+        mediaFinal = (media1Sem + media2Sem) / 2;
+
+        // Exibição dos resultados
+        System.out.println("\n=== Resultados ===");
+        System.out.println("1º Bimestre: " + media1Bim);
+        System.out.println("2º Bimestre: " + media2Bim);
+        System.out.println("1º Semestre: " + media1Sem);
+        System.out.println("----------------------");
+        System.out.println("3º Bimestre: " + media3Bim);
+        System.out.println("4º Bimestre: " + media4Bim);
+        System.out.println("2º Semestre: " + media2Sem);
+        System.out.println("----------------------");
+        System.out.println("Média Final: " + mediaFinal);
+
+        entrada.close();
     }
 }
